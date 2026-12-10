@@ -199,6 +199,10 @@ fl <- flash_init(gtex) |>
   flash_backfit() |>
   flash_nullcheck()
 
+# These next examples take a little longer to run (maybe a few
+# seconds on a modern computer).
+\donttest{
+
 # Fit a unimodal distribution with mean zero to each set of loadings
 #   and a scale mixture of normals with mean zero to each factor.
 fl <- flash(gtex,
@@ -214,6 +218,7 @@ fl <- flash(gtex,
 
 # Fit a "Kronecker" (rank-one) variance structure (this can be slow).
 fl <- flash(gtex, var_type = c(1, 2), greedy_Kmax = 3L)
+}
 
 }
 \references{
