@@ -2,7 +2,7 @@ Package: flashier
 Type: Package
 Date: 2026-12-10
 Title: Empirical Bayes Matrix Factorization
-Version: 1.0.62
+Version: 1.0.63
 Authors@R: c(person("Jason", "Willwerscheid", role = "aut"),
              person("Peter", "Carbonetto", role = c("aut", "cre"),
                     email = "peter.carbonetto@gmail.com"),
