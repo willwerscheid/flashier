@@ -124,7 +124,7 @@ calc.delta.R2 <- function(factor, flash) {
   } else { # !is.new.factor && !uses.R(flash)
     EF.less.k        <- lowrank.drop.k(get.EF(flash), k)
     if (is.null(EF.less.k)) {
-      ugly.mat <- NULL
+      ugly.mat <- EF2.delta.mat
     } else {
       newprod.mat      <- lowranks.prod(new.EF, EF.less.k, broadcast = TRUE)
       oldprod.mat      <- lowranks.prod(old.EF, EF.less.k, broadcast = TRUE)
