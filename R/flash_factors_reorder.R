@@ -21,8 +21,12 @@ flash_factors_reorder <- function(flash, kset) {
     stop("kset must include all factors.")
   }
 
-  flash <- set.EF(flash, lapply(get.EF(flash), function(X) X[, kset, drop = FALSE]))
-  flash <- set.EF2(flash, lapply(get.EF2(flash), function(X) X[, kset, drop = FALSE]))
+  if (length(kset) == 0) {
+    return(wrapup.flash(flash, output.lvl = 3L))
+  }
+
+  flash <- set.EF(flash, lowrank.reorder(get.EF(flash), kset))
+  flash <- set.EF2(flash, lowrank.reorder(get.EF2(flash), kset))
   flash <- set.KL(flash, lapply(get.KL(flash), `[`, kset))
   flash <- set.g(flash, get.g(flash)[kset])
   flash <- set.ebnm.fn(flash, get.ebnm.fn(flash)[kset])

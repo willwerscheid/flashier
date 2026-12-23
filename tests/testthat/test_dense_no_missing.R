@@ -35,3 +35,17 @@ test_that("nullcheck works as expected", {
 
   expect_equal(f$n_factors, 2)
 })
+
+test_that("flash_factors_reorder preserves lowrank class and allows backfit", {
+  f <- flash(M, greedy_Kmax = 2, verbose = 0)
+  f_reordered <- flash_factors_reorder(f, kset = 2:1)
+
+  expect_s3_class(f_reordered$flash_fit$EF, "lowrank")
+  expect_s3_class(f_reordered$flash_fit$EF2, "lowrank")
+  expect_equal(f_reordered$L_pm, f$L_pm[, 2:1])
+  expect_equal(f_reordered$F_pm, f$F_pm[, 2:1])
+
+  f_backfit <- flash_backfit(f_reordered, verbose = 0)
+  expect_equal(f_backfit$n_factors, 2)
+  expect_equal(fitted(f_backfit), LF1 + LF2, tol = 0.25, scale = 1)
+})
