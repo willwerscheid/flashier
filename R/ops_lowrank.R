@@ -50,6 +50,14 @@ lowrank.drop.k <- function(lowrank, k) {
   return(lowrank)
 }
 
+lowrank.reorder <- function(lowrank, kset) {
+  if (is.null(lowrank))
+    return(NULL)
+  lowrank <- lapply(lowrank, function(X) X[, kset, drop = FALSE])
+  class(lowrank) <- "lowrank"
+  return(lowrank)
+}
+
 lowrank.sc.mult <- function(lowrank, x) {
   if (is.null(lowrank))
     return(NULL)
